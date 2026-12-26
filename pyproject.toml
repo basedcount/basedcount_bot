@@ -5,24 +5,27 @@ description = "Reddit bot that keeps track of how often users of r/PoliticalComp
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "asyncpraw>=7.8.1",
-    "colorlog>=6.9.0",
-    "google-api-python-client>=2.177.0",
-    "google-auth-httplib2>=0.2.0",
-    "google-auth-oauthlib>=1.2.2",
+    "asyncpraw>=8.0.3",
+    "colorlog>=6.12.0",
+    "google-api-python-client>=2.204.1",
+    "google-auth-httplib2>=0.4.4",
+    "google-auth-oauthlib>=1.6.0",
     "motor>=3.7.1",
-    "python-dotenv>=1.1.1",
-    "pyyaml>=6.0.2",
-    "ujson>=5.10.0",
+    "python-dotenv>=1.2.5",
+    "pyyaml>=6.0.5",
+    "ujson>=6.1.0",
 ]
 
 [dependency-groups]
-lint = ["docstrfmt>=1.10.0", "ruff>=0.12.5"]
+lint = [
+    "docstrfmt>=2.2.1",
+    "ruff>=0.17.8",
+]
 typing = [
-    "mypy>=1.17.0",
-    "types-aiofiles>=24.1.0.20250708",
-    "types-pyyaml>=6.0.12.20250516",
-    "types-ujson>=5.10.0.20250326",
+    "mypy>=2.5.0",
+    "types-aiofiles>=25.1.0.20261220",
+    "types-pyyaml>=6.0.12.20261226",
+    "types-ujson>=5.10.0.20250822",
 ]
 
 [tool.mypy]
