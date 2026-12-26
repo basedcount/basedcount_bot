@@ -2,30 +2,32 @@
 
 # Interactively choose a recipe to run (default when running 'just' with no args).
 default:
-    @just --choose
+    just --choose
 
 # List all available recipes.
 ls:
-    @just --list
+    just --list
 
 # Format this Justfile itself.
 just-fmt:
     just --fmt --unstable
 
-# Create user systemd directory and symlink service and timer files
+# Symlink service and timer files into the systemd user unit directory
 symlink-to-user-systemd:
-    mkdir -p ~/.config/systemd/user
-    ln -sfr systemd_services/basedcount_bot_backup.service ~/.config/systemd/user
-    ln -sfr systemd_services/basedcount_bot_backup.timer ~/.config/systemd/user
-    ln -sfr systemd_services/basedcount_bot.service ~/.config/systemd/user
+    systemctl --user link \
+        {{justfile_directory()}}/systemd_services/basedcount_bot_backup.service \
+        {{justfile_directory()}}/systemd_services/basedcount_bot_backup.timer \
+        {{justfile_directory()}}/systemd_services/basedcount_bot.service
     systemctl --user daemon-reload
     ls -alF ~/.config/systemd/user
 
-# Remove symlinked service and timer files from the systemd user directory
+# Remove symlinked service and timer files from the systemd user unit directory
 remove-user-systemd:
-    rm -f ~/.config/systemd/user/basedcount_bot_backup.service
-    rm -f ~/.config/systemd/user/basedcount_bot_backup.timer
-    rm -f ~/.config/systemd/user/basedcount_bot.service
+    @for unit in basedcount_bot.service basedcount_bot_backup.service basedcount_bot_backup.timer; do \
+        if [ -e "$HOME/.config/systemd/user/$unit" ] || systemctl --user cat --quiet "$unit" >/dev/null 2>&1; then \
+            systemctl --user disable "$unit"; \
+        fi; \
+    done
     systemctl --user daemon-reload
     ls -alF ~/.config/systemd/user
 
